@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 780" preserveAspectRatio="none">
+  <!-- Night Studio v3 phone ink edge (540x780 loop). Rasterised once: no per-frame filter cost.
+       Tendrils on the LEFT and BOTTOM, a soft vignette at the TOP; the panel runs to the right edge, so the right
+       edge only softens slightly. Toolbar (Extensions, pinned X-Trend) and the side panel stay crisp. -->
+  <defs>
+    <filter id="ink" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="18" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.011" numOctaves="3" seed="17" result="noise"/>
+      <feDisplacementMap in="soft" in2="noise" scale="90" xChannelSelector="R" yChannelSelector="G" result="bled"/>
+      <feGaussianBlur in="bled" stdDeviation="6"/> <!-- final feather -->
+    </filter>
+    <filter id="soft-edge" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="vig-blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>
+    <mask id="vig" maskUnits="userSpaceOnUse" x="0" y="0" width="540" height="780">
+      <rect x="0" y="0" width="540" height="780" fill="#000"/>
+      <rect x="12" y="16" width="536" height="800" rx="18" fill="#fff" filter="url(#vig-blur)"/>
+    </mask>
+  </defs>
+  <g mask="url(#vig)">
+    <rect x="44" y="-300" width="900" height="1030" rx="50" fill="#fff" filter="url(#ink)"/>
+    <g fill="#fff" filter="url(#soft-edge)">
+      <rect x="34" y="24" width="500" height="96"/>  <!-- tab and toolbar -->
+      <rect x="60" y="114" width="474" height="640"/> <!-- side panel -->
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="none">
+  <!-- Night Studio v3 desktop ink edge (1280x720 loop). Rasterised once: no per-frame filter cost.
+       Large, slow tendrils on the LEFT and BOTTOM; a soft vignette on the TOP and RIGHT so the video's own
+       background never shows as a rectangle against the hero's light. Chrome controls, the panel and the page copy
+       sit in softly edged safe zones; steps and disclosure are HTML on the page, not in the video. Window in frame: x 100..1180, y 57..655. -->
+  <defs>
+    <filter id="ink" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="28" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.0045 0.007" numOctaves="3" seed="17" result="noise"/>
+      <feDisplacementMap in="soft" in2="noise" scale="170" xChannelSelector="R" yChannelSelector="G" result="bled"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4" result="fine"/>
+      <feDisplacementMap in="bled" in2="fine" scale="8" xChannelSelector="G" yChannelSelector="B" result="feathered"/>
+      <feGaussianBlur in="feathered" stdDeviation="9"/> <!-- final feather: no stepped edges -->
+    </filter>
+    <filter id="soft-edge" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="vig-blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="12"/></filter>
+    <mask id="vig" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="720">
+      <rect x="0" y="0" width="1280" height="720" fill="#000"/>
+      <rect x="40" y="46" width="1158" height="700" rx="28" fill="#fff" filter="url(#vig-blur)"/>
+    </mask>
+  </defs>
+  <g mask="url(#vig)">
+    <rect x="190" y="-200" width="1300" height="810" rx="70" fill="#fff" filter="url(#ink)"/>
+    <g fill="#fff" filter="url(#soft-edge)">
+      <rect x="184" y="62" width="1000" height="58"/>          <!-- tab, address bar, Extensions + pinned X-Trend -->
+      <rect x="868" y="112" width="314" height="536"/>         <!-- side panel -->
+      <rect x="194" y="128" width="654" height="396"/>         <!-- page copy -->
+    </g>
+  </g>
+</svg>

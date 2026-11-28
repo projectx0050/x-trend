@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" preserveAspectRatio="none">
+  <!-- Purple stain along the LEFT and BOTTOM bleed only, multiplied over the video so the light page dissolves
+       through lavender into purple rather than grey. Never touches controls, panel, copy or captions. Static. -->
+  <defs>
+    <filter id="ink" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="30" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.005 0.008" numOctaves="3" seed="21" result="noise"/>
+      <feDisplacementMap in="soft" in2="noise" scale="150" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="soft-edge"><feGaussianBlur stdDeviation="8"/></filter>
+    <mask id="edge">
+      <rect width="1280" height="720" fill="#fff"/>
+      <rect x="230" y="-200" width="1300" height="770" rx="70" fill="#000" filter="url(#ink)"/>
+      <g fill="#000" filter="url(#soft-edge)">
+        <rect x="176" y="56" width="1010" height="70"/>
+        <rect x="862" y="106" width="326" height="548"/>
+        <rect x="186" y="120" width="670" height="412"/>
+        <rect x="100" y="648" width="470" height="66" rx="33"/>
+        <rect x="1020" y="646" width="154" height="64" rx="32"/>
+      </g>
+    </mask>
+  </defs>
+  <rect width="1280" height="720" fill="#6d28d9" mask="url(#edge)"/>
+</svg>
